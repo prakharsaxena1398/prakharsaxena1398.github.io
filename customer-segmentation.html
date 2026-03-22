@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation (Python / K-Means)  Prakhar Saxena</title>
+    <meta name="description" content="RFM-based customer segmentation for Flipkart using Python and K-Means clustering. Recommended budget reallocation across 5 customer cohorts.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="topbar" id="nav">
+        <a href="index.html" class="topbar__name">Prakhar Saxena</a>
+        <div class="topbar__right">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="https://www.linkedin.com/in/prakhar-s-0860ba192/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="topbar__toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9789;</span> Theme</button>
+            <a href="mailto:prakharsaxena1303@gmail.com">Contact</a>
+        </div>
+        <button class="topbar__mobile" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="case-hero container reveal">
+        <a href="index.html" class="case-hero__back">&larr; All projects</a>
+        <div class="case-hero__tags">
+            <span class="case-hero__tag case-hero__tag--accent">Customer Analytics</span>
+            <span class="case-hero__tag case-hero__tag--teal">Python / ML</span>
+            <span class="case-hero__tag case-hero__tag--amber">Marketing Strategy</span>
+        </div>
+        <h1 class="case-hero__title">
+            Why Treating All Customers the Same Was Costing Money
+        </h1>
+        <p class="case-hero__context">
+            Academic Project (Flipkart Dataset) &middot; IIT Guwahati &middot; Jan &ndash; Mar 2024
+        </p>
+        <div class="case-metrics">
+            <div class="case-metric">
+                <div class="case-metric__val">5</div>
+                <div class="case-metric__label">Customer Segments</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">40K+</div>
+                <div class="case-metric__label">Transactions Analyzed</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">K-Means</div>
+                <div class="case-metric__label">Clustering Method</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">Actionable</div>
+                <div class="case-metric__label">Budget Reallocation Plan</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="case-body container">
+        <main class="case-main">
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Signal</div>
+                <h3>A flat marketing budget spread equally is lazy strategy</h3>
+                <p>
+                    In a marketing strategy course at IIT Guwahati, we studied how Indian e-commerce platforms allocate marketing budgets. The default approach for most mid-stage players is: segment by demographics (age, city), blast promotions broadly, and measure overall conversion. It's straightforward. It's also wasteful.
+                </p>
+                <p>
+                    The question I wanted to answer: <strong>if Flipkart could see exactly which customers are about to churn, which are dormant but recoverable, and which are already loyal</strong>  would their marketing ROI change? Obviously yes. But by how much, and what would the segments actually look like?
+                </p>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Investigation</div>
+                <h3>RFM: simple framework, surprising results</h3>
+                <p>
+                    I used a Flipkart transaction dataset (40K+ records) and applied RFM analysis  Recency, Frequency, Monetary. RFM isn't novel. What matters is what you do with the output.
+                </p>
+                <p>
+                    After computing RFM scores, I ran K-Means clustering (elbow method + silhouette analysis to determine k=5). The five segments that emerged told a clear story:
+                </p>
+
+                <!-- Segment bar chart -->
+                <div class="chart-block reveal">
+                    <div class="chart-block__title">Customer Segments by Average Monetary Value</div>
+                    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" aria-label="Five customer segments by monetary value">
+                        <line x1="110" y1="20" x2="110" y2="180" class="svg-grid"/>
+                        <line x1="110" y1="180" x2="400" y2="180" class="svg-line"/>
+                        <!-- Horizontal bars -->
+                        <!-- Champions -->
+                        <text x="105" y="38" text-anchor="end" class="svg-text" style="font-size:10px">Champions</text>
+                        <rect x="110" y="26" width="260" height="18" rx="3" fill="#818cf8"/>
+                        <text x="378" y="38" class="svg-text--val" style="font-size:10px">&#8377;8,200</text>
+                        <!-- Loyal -->
+                        <text x="105" y="68" text-anchor="end" class="svg-text" style="font-size:10px">Loyal</text>
+                        <rect x="110" y="56" width="190" height="18" rx="3" fill="#2dd4bf"/>
+                        <text x="308" y="68" class="svg-text--val" style="font-size:10px">&#8377;5,900</text>
+                        <!-- At Risk -->
+                        <text x="105" y="98" text-anchor="end" class="svg-text" style="font-size:10px">At Risk</text>
+                        <rect x="110" y="86" width="130" height="18" rx="3" fill="#fbbf24"/>
+                        <text x="248" y="98" class="svg-text--val" style="font-size:10px">&#8377;4,100</text>
+                        <!-- Needs Attn. -->
+                        <text x="105" y="128" text-anchor="end" class="svg-text" style="font-size:10px">Needs Attn.</text>
+                        <rect x="110" y="116" width="75" height="18" rx="3" fill="#fb7185"/>
+                        <text x="193" y="128" class="svg-text--val" style="font-size:10px">&#8377;2,400</text>
+                        <!-- Dormant -->
+                        <text x="105" y="158" text-anchor="end" class="svg-text" style="font-size:10px">Dormant</text>
+                        <rect x="110" y="146" width="30" height="18" rx="3" fill="rgba(255,255,255,0.15)"/>
+                        <text x="148" y="158" class="svg-text--val" style="font-size:10px">&#8377;950</text>
+                    </svg>
+                    <div class="chart-block__caption">
+                        Champions spent 8.6x more than Dormant users. The "At Risk" segment was the most interesting: high past spend but declining recency. These are the customers you're about to lose unless you act.
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Move</div>
+                <h3>From clusters to budget recommendations</h3>
+                <p>
+                    Segmentation without action is a data science exercise. I went further and mapped each segment to a marketing strategy:
+                </p>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="process-step__n">01</div>
+                        <div>
+                            <div class="process-step__title">Champions (12% of users, 38% of revenue)</div>
+                            <div class="process-step__desc">Strategy: loyalty rewards, early access to sales, referral incentives. Budget: maintain  these customers already convert. Don't over-discount; they'll buy anyway.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">02</div>
+                        <div>
+                            <div class="process-step__title">Loyal (18% of users, 27% of revenue)</div>
+                            <div class="process-step__desc">Strategy: cross-sell into new categories, upsell premium tiers. Budget: moderate spend on personalized recommendations.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">03</div>
+                        <div>
+                            <div class="process-step__title">At Risk (15% of users, 20% of revenue)</div>
+                            <div class="process-step__desc">Strategy: win-back campaigns, "we miss you" discounts, re-engagement emails. Budget: highest ROI opportunity  recovering an at-risk customer is 5&ndash;7x cheaper than acquiring a new one.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">04</div>
+                        <div>
+                            <div class="process-step__title">Needs Attention &amp; Dormant (55% of users, 15% of revenue)</div>
+                            <div class="process-step__desc">Strategy: low-cost nudges (push notifications, seasonal reminders). Budget: minimize spend. The mistake most companies make is pouring acquisition budget into people who've already been acquired and didn't engage.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended budget split -->
+            <div class="chart-block reveal">
+                <div class="chart-block__title">Recommended Budget Reallocation vs. Typical Flat Spend</div>
+                <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" aria-label="Budget reallocation recommendation">
+                    <text x="60" y="14" class="svg-text" style="font-size:9px">% of Marketing Budget</text>
+                    <line x1="60" y1="110" x2="400" y2="110" class="svg-line"/>
+                    <!-- Flat (before) -->
+                    <text x="105" y="128" text-anchor="middle" class="svg-text">Flat (typical)</text>
+                    <rect x="70" y="78" width="30" height="32" class="svg-bar--dim" rx="2"/>
+                    <text x="85" y="73" text-anchor="middle" class="svg-text" style="font-size:9px">20%</text>
+                    <rect x="100" y="78" width="30" height="32" class="svg-bar--dim" rx="2"/>
+                    <rect x="130" y="78" width="30" height="32" class="svg-bar--dim" rx="2"/>
+                    <rect x="160" y="78" width="30" height="32" class="svg-bar--dim" rx="2"/>
+                    <rect x="190" y="78" width="30" height="32" class="svg-bar--dim" rx="2"/>
+                    <!-- Recommended (after) -->
+                    <text x="320" y="128" text-anchor="middle" class="svg-text">Recommended</text>
+                    <rect x="260" y="88" width="30" height="22" rx="2" fill="#818cf8"/>
+                    <text x="275" y="83" text-anchor="middle" class="svg-text" style="font-size:8px;fill:#818cf8">15%</text>
+                    <rect x="290" y="78" width="30" height="32" rx="2" fill="#2dd4bf"/>
+                    <text x="305" y="73" text-anchor="middle" class="svg-text" style="font-size:8px;fill:#2dd4bf">20%</text>
+                    <rect x="320" y="60" width="30" height="50" rx="2" fill="#fbbf24"/>
+                    <text x="335" y="55" text-anchor="middle" class="svg-text" style="font-size:8px;fill:#fbbf24">35%</text>
+                    <rect x="350" y="88" width="30" height="22" rx="2" fill="#fb7185"/>
+                    <text x="365" y="83" text-anchor="middle" class="svg-text" style="font-size:8px;fill:#fb7185">20%</text>
+                    <rect x="380" y="96" width="20" height="14" rx="2" fill="rgba(255,255,255,0.15)"/>
+                    <text x="390" y="92" text-anchor="middle" class="svg-text" style="font-size:8px">10%</text>
+                    <!-- Labels below recommended bars -->
+                    <text x="275" y="138" text-anchor="middle" class="svg-text" style="font-size:7px">Champ</text>
+                    <text x="305" y="138" text-anchor="middle" class="svg-text" style="font-size:7px">Loyal</text>
+                    <text x="335" y="138" text-anchor="middle" class="svg-text" style="font-size:7px">At Risk</text>
+                    <text x="365" y="138" text-anchor="middle" class="svg-text" style="font-size:7px">Needs</text>
+                    <text x="395" y="138" text-anchor="middle" class="svg-text" style="font-size:7px">Dorm</text>
+                </svg>
+                <div class="chart-block__caption">
+                    The biggest shift: moving 35% of budget to "At Risk" win-back campaigns, down from an equal 20% flat spread. Champions get less because they already convert without heavy incentives.
+                </div>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Outcome</div>
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">5</span>
+                        <span class="outcome-card__label">Actionable segments</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">35%</span>
+                        <span class="outcome-card__label">Budget to highest-ROI group</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">K=5</span>
+                        <span class="outcome-card__label">Optimal cluster (silhouette)</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">8.6x</span>
+                        <span class="outcome-card__label">Champion vs. Dormant LTV</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reflection reveal">
+                <div class="reflection__title">The Honest Take</div>
+                <p>
+                    This was a course project, not a live deployment. I won't pretend the numbers would hold exactly in production  Flipkart's actual segmentation is almost certainly more sophisticated, with real-time behavioral data, app interaction signals, and A/B tested thresholds that I didn't have access to.
+                </p>
+                <p style="margin-top:10px">
+                    But the exercise taught me something I use constantly: the power of an imperfect-but-directional model. You don't need perfect data to make a better decision than "spend equally everywhere." Even a rough RFM model beats gut instinct.
+                </p>
+                <p style="margin-top:10px">
+                    If I extended this, I'd add a CLV (Customer Lifetime Value) layer on top of RFM and build a decay function  so the "At Risk" classification is predictive, not just reactive.
+                </p>
+            </div>
+        </main>
+
+        <aside class="case-sidebar">
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">My Role</div>
+                <p>Solo project. Data cleaning, EDA, clustering, segment profiling, and strategy recommendations.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Key Decision</div>
+                <div class="sidebar-card__val">Go beyond clusters</div>
+                <p>Most classmates stopped at "here are 5 segments." I mapped each to a specific budget allocation and marketing action.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Tools</div>
+                <p>Python (Pandas, NumPy, Scikit-learn, Matplotlib), Jupyter Notebooks, K-Means clustering</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Techniques</div>
+                <p>RFM analysis, elbow method, silhouette analysis, inter-cluster distance, WCSS optimization</p>
+            </div>
+        </aside>
+    </section>
+
+    <div class="case-next container">
+        <div class="case-next__label">Back to</div>
+        <a href="index.html"><div class="case-next__title">All Projects &rarr;</div></a>
+    </div>
+    <footer class="footer container">
+        <p>&copy; 2025 Prakhar Saxena</p>
+        <a href="index.html">Home</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

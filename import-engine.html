@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Cost Dashboard  Prakhar Saxena</title>
+    <meta name="description" content="How I built a Python ETL pipeline processing 50,000+ BOE records daily and a cost-volume segmentation engine at Subros Limited.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="topbar" id="nav">
+        <a href="index.html" class="topbar__name">Prakhar Saxena</a>
+        <div class="topbar__right">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="https://www.linkedin.com/in/prakhar-s-0860ba192/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="topbar__toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9789;</span> Theme</button>
+            <a href="mailto:prakharsaxena1303@gmail.com">Contact</a>
+        </div>
+        <button class="topbar__mobile" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="case-hero container reveal">
+        <a href="index.html" class="case-hero__back">&larr; All projects</a>
+        <div class="case-hero__tags">
+            <span class="case-hero__tag case-hero__tag--teal">Data Pipeline</span>
+            <span class="case-hero__tag case-hero__tag--accent">Supply Chain</span>
+            <span class="case-hero__tag case-hero__tag--amber">Cost Optimization</span>
+        </div>
+        <h1 class="case-hero__title">
+            Import Cost Dashboard for a &#8377;5,000 Cr Auto Parts Supplier
+        </h1>
+        <p class="case-hero__context">
+            Subros Limited &middot; Marketing (TEB-1) &middot; Dec 2024 &ndash; Feb 2025
+        </p>
+        <div class="case-metrics">
+            <div class="case-metric">
+                <div class="case-metric__val">95%</div>
+                <div class="case-metric__label">Error Reduction</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">50K+</div>
+                <div class="case-metric__label">Records / Day</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">25%</div>
+                <div class="case-metric__label">Faster Reimbursement</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">5</div>
+                <div class="case-metric__label">Countries Tracked</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="case-body container">
+        <main class="case-main">
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Signal</div>
+                <h3>Scattered data, missed compensation windows</h3>
+                <p>
+                    Subros imports from China (~&#8377;358 Cr), South Korea (~&#8377;395 Cr), Taiwan, Thailand, and the USA. The Enterprise Value sits around &#8377;5,000&ndash;5,500 Cr based on DCF and peer comparables I built with the business planning team (8&ndash;12 peers, EV/EBITDA, P/E, EV/Sales multiples).
+                </p>
+                <p>
+                    The problem wasn't the data itself  it was that import content data lived in four different places: BOE records in one system, vendor forecasts in Excel, BOMs in another system, and R&amp;D change notices arriving via email. When FX rates shifted quarter-on-quarter, it took the team weeks to figure out which parts had the highest exposure. By then, the customer compensation window had often closed.
+                </p>
+                <p>
+                    I'd watched this cycle happen once already during my first month. The second time, I decided to fix it.
+                </p>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Investigation</div>
+                <h3>Understanding what actually drives import cost</h3>
+                <p>
+                    Before building anything, I spent a week mapping out the actual import content flow. Direct imports come through the customer (MSIL). Indirect imports come through our suppliers (TTIPL, Eaglehauf, Nakamura). Both create BOE records that Subros has to declare and reconcile.
+                </p>
+                <p>
+                    The real insight came from cost-volume segmentation. Not all 200+ parts matter equally. I segmented them into four quadrants:
+                </p>
+
+                <!-- QUADRANT CHART -->
+                <div class="chart-block reveal">
+                    <div class="chart-block__title">Cost-Volume Segmentation Matrix</div>
+                    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" aria-label="Cost volume quadrant matrix">
+                        <!-- Axes -->
+                        <line x1="60" y1="230" x2="400" y2="230" class="svg-line"/>
+                        <line x1="60" y1="20" x2="60" y2="230" class="svg-line"/>
+                        <text x="230" y="252" text-anchor="middle" class="svg-text">Volume &rarr;</text>
+                        <text x="15" y="125" text-anchor="middle" class="svg-text" transform="rotate(-90 15 125)">Landed Cost &rarr;</text>
+                        <!-- Quadrant dividers -->
+                        <line x1="230" y1="20" x2="230" y2="230" class="svg-grid"/>
+                        <line x1="60" y1="125" x2="400" y2="125" class="svg-grid"/>
+                        <!-- Q1: LV/HC (top-left) - risk hotspots -->
+                        <rect x="70" y="30" width="150" height="85" rx="8" fill="rgba(251,113,133,0.08)" stroke="rgba(251,113,133,0.2)" stroke-width="1"/>
+                        <text x="145" y="55" text-anchor="middle" style="fill:#fb7185;font-family:var(--font);font-size:11px;font-weight:700">Risk Hotspots</text>
+                        <text x="145" y="72" text-anchor="middle" class="svg-text" style="font-size:9px">Low Volume / High Cost</text>
+                        <text x="145" y="88" text-anchor="middle" class="svg-text" style="font-size:8px">e.g. Radiator Core Sub-Assy</text>
+                        <text x="145" y="100" text-anchor="middle" class="svg-text" style="font-size:8px">23K units @ &#8377;1,320/unit</text>
+                        <!-- Q2: HV/HC (top-right) - biggest spend -->
+                        <rect x="240" y="30" width="150" height="85" rx="8" fill="rgba(129,140,248,0.08)" stroke="rgba(129,140,248,0.2)" stroke-width="1"/>
+                        <text x="315" y="55" text-anchor="middle" style="fill:#818cf8;font-family:var(--font);font-size:11px;font-weight:700">Biggest Spend Drivers</text>
+                        <text x="315" y="72" text-anchor="middle" class="svg-text" style="font-size:9px">High Volume / High Cost</text>
+                        <text x="315" y="88" text-anchor="middle" class="svg-text" style="font-size:8px">e.g. Motor Assy</text>
+                        <text x="315" y="100" text-anchor="middle" class="svg-text" style="font-size:8px">2.1M units @ &#8377;269/unit</text>
+                        <!-- Q3: LV/LC (bottom-left) -->
+                        <rect x="70" y="135" width="150" height="85" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                        <text x="145" y="160" text-anchor="middle" style="fill:var(--text-muted);font-family:var(--font);font-size:11px;font-weight:700">Low Priority</text>
+                        <text x="145" y="177" text-anchor="middle" class="svg-text" style="font-size:9px">Low Volume / Low Cost</text>
+                        <text x="145" y="193" text-anchor="middle" class="svg-text" style="font-size:8px">Commodity parts, small value</text>
+                        <!-- Q4: HV/LC (bottom-right) -->
+                        <rect x="240" y="135" width="150" height="85" rx="8" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.2)" stroke-width="1"/>
+                        <text x="315" y="160" text-anchor="middle" style="fill:#2dd4bf;font-family:var(--font);font-size:11px;font-weight:700">Negotiate Volume</text>
+                        <text x="315" y="177" text-anchor="middle" class="svg-text" style="font-size:9px">High Volume / Low Cost</text>
+                        <text x="315" y="193" text-anchor="middle" class="svg-text" style="font-size:8px">Leverage for bulk pricing</text>
+                    </svg>
+                    <div class="chart-block__caption">
+                        This matrix told procurement where to focus: top-right parts drive total spend, top-left parts carry disproportionate risk. The mid-range clutter (which consumed most of the team's attention) was objectively the least impactful.
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Move</div>
+                <h3>What I built</h3>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="process-step__n">01</div>
+                        <div>
+                            <div class="process-step__title">Python ETL pipeline</div>
+                            <div class="process-step__desc">Automated ingestion and cleaning of 50,000+ BOE records daily. Flagged anomalies (sudden FOB jumps, missing ECN corrections, obsolete parts still in the system). Reduced manual verification errors by 95%.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">02</div>
+                        <div>
+                            <div class="process-step__title">Cost-volume segmentation engine</div>
+                            <div class="process-step__desc">Segmented 200+ parts into HV/HC, HV/LC, LV/HC, LV/LC quadrants. Automated per-import data updates so the quadrant view refreshed with each new BOE batch.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">03</div>
+                        <div>
+                            <div class="process-step__title">Currency exposure dashboard (Power BI)</div>
+                            <div class="process-step__desc">Built an interactive dashboard breaking down exposure by currency (USD 49%, JPY 45%, EUR 2%, THB 4%), by geography (China &#8377;358 Cr, South Korea &#8377;395 Cr), and by vendor. Real-time FX delta tracking across quarters.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">04</div>
+                        <div>
+                            <div class="process-step__title">FX sharing strategy framework</div>
+                            <div class="process-step__desc">Designed 85% and 100% FX recovery strategies. Non-sharing agreements (100% recovery) for non-localizable items. Sharing agreements (85%) for standard parts. This gave management a clear policy to apply, not a case-by-case negotiation.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Currency Exposure Donut -->
+            <div class="chart-block reveal">
+                <div class="chart-block__title">Import Currency Exposure Mix</div>
+                <svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg" aria-label="Currency exposure donut chart">
+                    <circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="18"/>
+                    <!-- USD 49% = 107.8 of 220 -->
+                    <circle cx="80" cy="80" r="55" fill="none" stroke="#818cf8" stroke-width="18"
+                        stroke-dasharray="169.3 346" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+                    <!-- JPY 45% = 155.7 -->
+                    <circle cx="80" cy="80" r="55" fill="none" stroke="#2dd4bf" stroke-width="18"
+                        stroke-dasharray="155.7 346" stroke-dashoffset="-169.3" transform="rotate(-90 80 80)"/>
+                    <!-- EUR 2% -->
+                    <circle cx="80" cy="80" r="55" fill="none" stroke="#fbbf24" stroke-width="18"
+                        stroke-dasharray="6.9 346" stroke-dashoffset="-325" transform="rotate(-90 80 80)"/>
+                    <!-- THB 4% -->
+                    <circle cx="80" cy="80" r="55" fill="none" stroke="#fb7185" stroke-width="18"
+                        stroke-dasharray="13.8 346" stroke-dashoffset="-331.9" transform="rotate(-90 80 80)"/>
+                    <!-- Center text -->
+                    <text x="80" y="76" text-anchor="middle" class="donut-val">4</text>
+                    <text x="80" y="94" text-anchor="middle" class="donut-sub">currencies</text>
+                    <!-- Legend -->
+                    <rect x="170" y="30" width="10" height="10" rx="2" fill="#818cf8"/>
+                    <text x="186" y="40" style="fill:var(--text);font-family:var(--font);font-size:12px;font-weight:600">USD  49%</text>
+                    <text x="186" y="54" class="svg-text" style="font-size:10px">Primary import currency. China + USA sourcing.</text>
+                    <rect x="170" y="68" width="10" height="10" rx="2" fill="#2dd4bf"/>
+                    <text x="186" y="78" style="fill:var(--text);font-family:var(--font);font-size:12px;font-weight:600">JPY  45%</text>
+                    <text x="186" y="92" class="svg-text" style="font-size:10px">South Korea and Japanese suppliers.</text>
+                    <rect x="170" y="106" width="10" height="10" rx="2" fill="#fbbf24"/>
+                    <text x="186" y="116" style="fill:var(--text);font-family:var(--font);font-size:12px;font-weight:600">EUR  2%</text>
+                    <rect x="170" y="130" width="10" height="10" rx="2" fill="#fb7185"/>
+                    <text x="186" y="140" style="fill:var(--text);font-family:var(--font);font-size:12px;font-weight:600">THB  4%</text>
+                    <text x="186" y="154" class="svg-text" style="font-size:10px">Thai suppliers. Most volatile FX.</text>
+                </svg>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Outcome</div>
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">95%</span>
+                        <span class="outcome-card__label">Fewer verification errors</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">25%</span>
+                        <span class="outcome-card__label">Faster reimbursement</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">50K+</span>
+                        <span class="outcome-card__label">Records processed daily</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">Repeatable</span>
+                        <span class="outcome-card__label">FX sharing framework</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reflection reveal">
+                <div class="reflection__title">The Honest Take</div>
+                <p>
+                    Most supply chain "dashboards" I've seen are static reports reformatted in Power BI. What I tried to build was different  a decision system. The quadrant told procurement where to negotiate. The FX tracker told finance when to claim. The currency mix told leadership what long-term de-risking looks like.
+                </p>
+                <p style="margin-top:10px">
+                    What I'd change: the Python pipeline was initially a personal script on my machine. It worked, but it wasn't production-grade. If I had more time, I'd have containerized it and connected it directly to SAP's API so it could run on a schedule without me.
+                </p>
+            </div>
+        </main>
+
+        <aside class="case-sidebar">
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">My Role</div>
+                <p>Lead analyst. Owned data pipeline development, segmentation logic, dashboard design, and policy framework.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Key Decision</div>
+                <div class="sidebar-card__val">Quadrant-first prioritization</div>
+                <p>Instead of analyzing all parts equally, I focused attention on the HV/HC and LV/HC quadrants  where spend and risk actually live.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Tools</div>
+                <p>Python (Pandas), Power BI, Advanced Excel, SAP MM, MSIL import content templates</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Data Sources</div>
+                <p>Bill of Entry records, Annual Vendor Forecasts, BOMs, FE Rates from MSIL, R&amp;D ECN notices</p>
+            </div>
+        </aside>
+    </section>
+
+    <div class="case-next container">
+        <div class="case-next__label">Next Project</div>
+        <a href="green-finance.html"><div class="case-next__title">Green Supply Chain Finance &rarr;</div></a>
+    </div>
+    <footer class="footer container">
+        <p>&copy; 2025 Prakhar Saxena</p>
+        <a href="index.html">Home</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

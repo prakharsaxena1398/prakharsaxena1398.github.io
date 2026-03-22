@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Supply Chain Finance  Prakhar Saxena</title>
+    <meta name="description" content="Funded research at IIT Guwahati proving green finance instruments can reduce supply chain costs for Indian manufacturers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="topbar" id="nav">
+        <a href="index.html" class="topbar__name">Prakhar Saxena</a>
+        <div class="topbar__right">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="https://www.linkedin.com/in/prakhar-s-0860ba192/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="topbar__toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9789;</span> Theme</button>
+            <a href="mailto:prakharsaxena1303@gmail.com">Contact</a>
+        </div>
+        <button class="topbar__mobile" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="case-hero container reveal">
+        <a href="index.html" class="case-hero__back">&larr; All projects</a>
+        <div class="case-hero__tags">
+            <span class="case-hero__tag case-hero__tag--teal">ESG</span>
+            <span class="case-hero__tag case-hero__tag--accent">Market Research</span>
+            <span class="case-hero__tag case-hero__tag--amber">Financial Modeling</span>
+        </div>
+        <h1 class="case-hero__title">
+            Green Finance Can Cut Supply Chain Costs  I Proved It
+        </h1>
+        <p class="case-hero__context">
+            IIT Guwahati, School of Business &middot; Funded Research Project &middot; Aug 2023 &ndash; Apr 2024
+        </p>
+        <div class="case-metrics">
+            <div class="case-metric">
+                <div class="case-metric__val">~20%</div>
+                <div class="case-metric__label">Lower ESG-Linked Rates</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">18 Months</div>
+                <div class="case-metric__label">Payback Period</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">2</div>
+                <div class="case-metric__label">Industry Partners</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">&#8377;5L</div>
+                <div class="case-metric__label">Research Funding</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="case-body container">
+        <main class="case-main">
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Signal</div>
+                <h3>ESG was buzzing, but nobody was doing the math</h3>
+                <p>
+                    "Green supply chains" was one of those MBA phrases everyone used in class and nobody could quantify. Companies were talking about sustainability-linked loans, green bonds, and ESG ratings  but the conversation always stopped at the brand image argument: "It makes you look good." That didn't convince CFOs. CFOs want to know: does it save money?
+                </p>
+                <p>
+                    That was the question my faculty advisor and I decided to answer. We secured &#8377;5 Lakh in institutional funding and I led the primary research  literature review, industry interviews, financial modeling, and validation.
+                </p>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Investigation</div>
+                <h3>What the data actually showed</h3>
+                <p>
+                    I started with a systematic review of 60+ papers across green finance instruments  Sustainability-Linked Loans (SLLs), transition bonds, green ABS. Most research was focused on European or US markets. Almost nothing existed for Indian manufacturing supply chains, which is heavily SME-dependent and capital-constrained.
+                </p>
+                <p>
+                    The gap was clear: <strong>Indian mid-cap manufacturers (&#8377;500&ndash;5,000 Cr revenue) had no empirical evidence that green finance instruments would reduce their cost of capital</strong>, not just improve their ESG score.
+                </p>
+                <p>
+                    I conducted structured interviews with finance and sustainability leads at two industry partners (disguised per NDA). The common response was: "We know sustainability matters, but we can't justify the implementation cost to the board without a clear break-even number."
+                </p>
+
+                <!-- Cost comparison chart -->
+                <div class="chart-block reveal">
+                    <div class="chart-block__title">Cost of Capital Comparison: Traditional vs. SLL Financing</div>
+                    <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" aria-label="Traditional vs SLL financing cost comparison">
+                        <line x1="60" y1="100" x2="380" y2="100" class="svg-line"/>
+                        <text x="55" y="14" class="svg-text" style="font-size:9px">Annual rate (basis points)</text>
+                        <!-- Traditional -->
+                        <rect x="80" y="30" width="120" height="70" class="svg-bar--dim" rx="4"/>
+                        <text x="140" y="22" text-anchor="middle" class="svg-text--val" style="font-size:14px">~960 bps</text>
+                        <text x="140" y="60" text-anchor="middle" class="svg-text" style="font-size:10px">Traditional</text>
+                        <text x="140" y="75" text-anchor="middle" class="svg-text" style="font-size:9px">Term Loan</text>
+                        <!-- SLL -->
+                        <rect x="230" y="44" width="120" height="56" class="svg-bar--teal" rx="4"/>
+                        <text x="290" y="38" text-anchor="middle" class="svg-text--val" style="font-size:14px;fill:#2dd4bf">~770 bps</text>
+                        <text x="290" y="72" text-anchor="middle" class="svg-text" style="font-size:10px;fill:var(--bg)">Sustainability-</text>
+                        <text x="290" y="87" text-anchor="middle" class="svg-text" style="font-size:10px;fill:var(--bg)">Linked Loan</text>
+                        <!-- Savings annotation -->
+                        <line x1="365" y1="44" x2="365" y2="30" style="stroke:var(--teal);stroke-width:1.5"/>
+                        <text x="385" y="42" class="svg-text" style="font-size:10px;fill:var(--teal);font-weight:700">~20%</text>
+                        <text x="385" y="54" class="svg-text" style="font-size:8px">lower rate</text>
+                    </svg>
+                    <div class="chart-block__caption">
+                        Based on analysis of SLL frameworks offered by SBI, HDFC, and Axis Bank to mid-cap manufacturing firms with ESG scores above threshold. Rates are indicative and averaged across our two industry partners.
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Move</div>
+                <h3>Building the financial case</h3>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="process-step__n">01</div>
+                        <div>
+                            <div class="process-step__title">Literature synthesis</div>
+                            <div class="process-step__desc">Reviewed 60+ papers. Mapped green finance instruments to supply chain finance stages (procurement, inventory, distribution). Identified SLLs as the most accessible instrument for Indian mid-caps.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">02</div>
+                        <div>
+                            <div class="process-step__title">Industry validation</div>
+                            <div class="process-step__desc">Conducted structured interviews with 2 industry partners. Mapped their current financing structure, ESG maturity, and willingness-to-pay for sustainability infrastructure.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">03</div>
+                        <div>
+                            <div class="process-step__title">Financial model (DCF + scenario)</div>
+                            <div class="process-step__desc">Built a DCF model comparing traditional term loan costs vs. SLL costs over 5 years. Modeled three scenarios: conservative (5% rate reduction), base (20%), aggressive (30%). Computed payback period for ESG certification + reporting infrastructure costs.</div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">04</div>
+                        <div>
+                            <div class="process-step__title">Framework design</div>
+                            <div class="process-step__desc">Designed a decision framework for mid-cap CFOs: when to pursue SLLs, minimum ESG score thresholds, reporting requirements, and expected timelines. Made it implementation-ready, not just academic.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-section reveal">
+                <div class="case-section__label">The Outcome</div>
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">~20%</span>
+                        <span class="outcome-card__label">Lower ESG-linked rates</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">18 mo.</span>
+                        <span class="outcome-card__label">Break-even payback</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">&#8377;5L</span>
+                        <span class="outcome-card__label">Institutional Funding</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">Accepted</span>
+                        <span class="outcome-card__label">For conference presentation</span>
+                    </div>
+                </div>
+                <p style="margin-top:16px">
+                    The key conclusion: for a &#8377;1,000 Cr revenue manufacturer, switching to an SLL structure on just 40% of working capital facilities could save &#8377;45&ndash;75 Lakh annually after the 18-month payback on ESG reporting infrastructure. It's not transformational  but it's enough to make a CFO listen.
+                </p>
+            </div>
+
+            <div class="reflection reveal">
+                <div class="reflection__title">The Honest Take</div>
+                <p>
+                    This project taught me the difference between academic research and business advice. My first draft read like a journal paper. My faculty advisor told me: "A CFO won't read past page two unless there's a number on page one." I restructured everything around the payback period  lead with the 18-month number, then explain why.
+                </p>
+                <p style="margin-top:10px">
+                    The limitation was sample size. Two industry partners isn't enough for generalizability. If I continued this, I'd target 8&ndash;10 firms across different manufacturing sub-sectors to validate whether the 20% rate advantage holds across industries, not just auto and FMCG.
+                </p>
+            </div>
+        </main>
+
+        <aside class="case-sidebar">
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">My Role</div>
+                <p>Lead researcher. Conducted literature review, industry interviews, financial modeling, and framework design. Faculty co-authored the paper.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Key Decision</div>
+                <div class="sidebar-card__val">Lead with payback, not with ESG</div>
+                <p>Positioning the research around cost savings rather than sustainability made it actionable for CFOs.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Tools</div>
+                <p>Excel (DCF modeling), SPSS (survey analysis), Zotero (literature management), Miro (stakeholder mapping)</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Frameworks</div>
+                <p>Sustainable Supply Chain Finance (SSCF), SLL framework (APLMA), ESG scoring (CRISIL/S&amp;P)</p>
+            </div>
+        </aside>
+    </section>
+
+    <div class="case-next container">
+        <div class="case-next__label">Next Project</div>
+        <a href="customer-segmentation.html"><div class="case-next__title">Customer Segmentation (Python / K-Means) &rarr;</div></a>
+    </div>
+    <footer class="footer container">
+        <p>&copy; 2025 Prakhar Saxena</p>
+        <a href="index.html">Home</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
