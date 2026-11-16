@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Toolkit for Compliance, Credit & Product Teams — Prakhar Saxena</title>
+    <meta name="description" content="Five runnable AI copilots: citation-guarded compliance RAG, deterministic RICE roadmaps, multi-agent AI risk review, exact WCAG auditing, and hierarchical demand forecasting. 79 automated tests passing.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tool-card { border: 1px solid var(--rule); border-radius: 14px; padding: 26px 28px; margin-bottom: 22px; background: var(--card, transparent); }
+        .tool-card__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+        .tool-card__name { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+        .tool-card__domain { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--teal); border: 1px solid var(--teal); border-radius: 99px; padding: 2px 10px; }
+        .tool-card__problem { color: var(--ink-muted); margin: 10px 0 8px; }
+        .tool-card__build { margin: 8px 0; }
+        .tool-card__meta { margin-top: 12px; font-size: 0.78rem; color: var(--ink-faint); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+        .tool-card__meta a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    </style>
+</head>
+<body>
+
+    <nav class="topbar" id="nav">
+        <a href="index.html" class="topbar__name">Prakhar Saxena</a>
+        <div class="topbar__right">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="https://www.linkedin.com/in/prakhar-s-0860ba192/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="topbar__toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9789;</span> Theme</button>
+            <a href="mailto:prakharsaxena1303@gmail.com">Contact</a>
+        </div>
+        <button class="topbar__mobile" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- ─── CASE HERO ─── -->
+    <header class="case-hero container reveal">
+        <a href="index.html" class="case-hero__back">&larr; All projects</a>
+        <div class="case-hero__tags">
+            <span class="case-hero__tag case-hero__tag--accent">Applied AI</span>
+            <span class="case-hero__tag case-hero__tag--teal">RAG / Multi-Agent</span>
+            <span class="case-hero__tag case-hero__tag--amber">Open Source</span>
+        </div>
+        <h1 class="case-hero__title">
+            Five AI Copilots for Compliance, Credit &amp; Product Teams
+        </h1>
+        <p class="case-hero__context">
+            2026 &middot; Python, Gradio, BM25, statsmodels, pydantic, LLM APIs &middot; 79 automated tests passing
+        </p>
+        <div class="case-metrics">
+            <div class="case-metric">
+                <div class="case-metric__val">5</div>
+                <div class="case-metric__label">Runnable Tools</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">79</div>
+                <div class="case-metric__label">Unit Tests Passing</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">0</div>
+                <div class="case-metric__label">API Keys Needed (Demo Mode)</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">100%</div>
+                <div class="case-metric__label">Deterministic Cores</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── INTRO ─── -->
+    <section class="case-body container">
+        <main class="case-main">
+            <div class="case-section reveal">
+                <div class="case-section__label">Why I Built These</div>
+                <h3>The discipline of a market model, applied to software</h3>
+                <p>
+                    My day job is a 21-sheet model where every number traces to a source row.
+                    These five tools apply the same standard to AI: no untraceable answers,
+                    no scoring that changes when you re-run it, no "trust me" outputs. Each
+                    tool has a deterministic core (exact math, BM25 retrieval, rule engines)
+                    with an LLM layer that drafts but never decides. Every one runs fully
+                    offline in demo mode &mdash; press run, no keys needed.
+                </p>
+            </div>
+
+            <!-- RegIntel -->
+            <div class="tool-card reveal">
+                <div class="tool-card__head">
+                    <span class="tool-card__name">RegIntel &mdash; Citation-Grounded Regulatory Intelligence</span>
+                    <span class="tool-card__domain">BFSI / Compliance</span>
+                </div>
+                <p class="tool-card__problem"><strong>The problem:</strong> compliance teams receive hundreds of circulars (GST, RBI, SEBI).
+                Generic chatbots answer with fabricated, unverifiable text &mdash; useless in a regulated desk.</p>
+                <p class="tool-card__build"><strong>The build:</strong> BM25 retrieval over a section-aware chunked corpus. Every answer
+                sentence must carry an inline citation to a retrieved chunk; a mechanical <em>citation guard</em> flags any sentence
+                that shares no n-gram evidence. A version-diff engine classifies every change between circular revisions as
+                OBLIGATION / PERMISSIVE / INFO.</p>
+                <p class="tool-card__meta">12-doc bundled BFSI corpus &middot; 15 tests &middot; demo corpus: GST circulars, RBI KYC master direction, SEBI LODR</p>
+            </div>
+
+            <!-- Shiproom -->
+            <div class="tool-card reveal">
+                <div class="tool-card__head">
+                    <span class="tool-card__name">Shiproom &mdash; PRD-to-Execution with Deterministic RICE</span>
+                    <span class="tool-card__domain">Fintech / Product</span>
+                </div>
+                <p class="tool-card__problem"><strong>The problem:</strong> RICE debates get settled by seniority, roadmaps ship
+                dependency-blind, and nobody can audit why feature 3 beat feature 7.</p>
+                <p class="tool-card__build"><strong>The build:</strong> turns a PRD (bundled sample: a merchant-lending ops assistant)
+                into user stories with acceptance criteria, scores them with plain arithmetic RICE &mdash; same inputs, same ranked
+                roadmap, every time, re-derivable by hand. Infers the dependency DAG, topologically sorts it, computes the critical
+                path, and exports the ranked plan as CSV + Mermaid. The LLM only drafts stories; it never decides priorities.</p>
+                <p class="tool-card__meta">18 tests &middot; deterministic scoring verified in tests (Reach 1000 &times; Impact 2 &times; 0.8 / 4 = 400.0)</p>
+            </div>
+
+            <!-- ProgramPilot -->
+            <div class="tool-card reveal">
+                <div class="tool-card__head">
+                    <span class="tool-card__name">ProgramPilot &mdash; Five-Agent Risk War-Room for AI Programs</span>
+                    <span class="tool-card__domain">AI Governance</span>
+                </div>
+                <p class="tool-card__problem"><strong>The problem:</strong> AI programs fail on risks nobody flagged in the review
+                meeting: no evaluation plan, PII in prompts, vendor lock-in, unrealistic timelines.</p>
+                <p class="tool-card__build"><strong>The build:</strong> five specialist reviewer agents (scope, data, model,
+                compliance, delivery) scan a program charter; every finding must quote the document verbatim &mdash; quotes that don't
+                verify are dropped. A deterministic engine scores severity &times; likelihood, assembles the RAID log with owners,
+                and renders a risk heatmap. The bundled charter (a borrower-facing lending assistant) triggers 8 findings.</p>
+                <p class="tool-card__meta">21 tests &middot; evidence quotes verified verbatim &middot; RAID log + heatmap output</p>
+            </div>
+
+            <!-- DesignLens -->
+            <div class="tool-card reveal">
+                <div class="tool-card__head">
+                    <span class="tool-card__name">DesignLens &mdash; Evidence-Based Design Critique &amp; WCAG Auditor</span>
+                    <span class="tool-card__domain">Fintech / Accessibility</span>
+                </div>
+                <p class="tool-card__problem"><strong>The problem:</strong> banking dashboards fail accessibility reviews because
+                contrast is judged by eye, and "it looks fine" is not a compliance position.</p>
+                <p class="tool-card__build"><strong>The build:</strong> exact WCAG 2.2 math &mdash; relative luminance from linearized
+                sRGB, compared against fixed AA/AAA thresholds. Zero judgment calls: same hex values, same pass/fail table, always.
+                A second layer runs labeled heuristic critique (Nielsen + WCAG guidance) on screenshots and SVGs, with every
+                demo finding tagged so it can never masquerade as AI output.</p>
+                <p class="tool-card__meta">15 tests &middot; planted low-contrast color is caught in tests &middot; demo assets: a loan-portfolio dashboard and a loan-ops mobile screen</p>
+            </div>
+
+            <!-- ForecastOps -->
+            <div class="tool-card reveal">
+                <div class="tool-card__head">
+                    <span class="tool-card__name">ForecastOps &mdash; Hierarchical Demand Forecasting Copilot</span>
+                    <span class="tool-card__domain">Automotive / My Home Ground</span>
+                </div>
+                <p class="tool-card__problem"><strong>The problem:</strong> forecasts made per component and per zone don't add up
+                to the national number, and "why did the forecast move?" has no answer.</p>
+                <p class="tool-card__build"><strong>The build:</strong> models the exact problem I own at work &mdash; aftermarket demand
+                for AC components (compressor, condenser, evaporator) across four zones with April&ndash;June summer peaks. Per-leaf ETS
+                forecasts, a 6-fold walk-forward backtest, then bottom-up vs top-down reconciliation chosen by real out-of-sample
+                WAPE (2.89% vs 3.32%) &mdash; not by taste. Scenario what-ifs flow through whichever method won.</p>
+                <p class="tool-card__meta">Demo data mirrors my TAM model's structure &middot; commentary engine explains trend, seasonality, and zone mix shifts</p>
+            </div>
+
+            <!-- THE HONEST TAKE -->
+            <div class="reflection reveal">
+                <div class="reflection__title">The Honest Take</div>
+                <p>
+                    The pattern across all five: the LLM is the least important part. RegIntel's value is the
+                    citation guard, not the prose. Shiproom's value is arithmetic you can re-derive by hand.
+                    ProgramPilot drops findings whose quotes don't verify. I built them this way because it's
+                    how I already work &mdash; a model that can't be audited is a liability, whether it's a spreadsheet
+                    or a chatbot.
+                </p>
+            </div>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="case-sidebar">
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Stack</div>
+                <p>Python, Gradio, rank_bm25, statsmodels, pydantic, requests. OpenAI-compatible API for optional live mode.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Design Rule</div>
+                <div class="sidebar-card__val">Deterministic core</div>
+                <p>The LLM drafts; math decides. Same inputs always produce the same ranked, cited, scored output.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Run Them</div>
+                <p>Each tool is a standalone repo: <code>pip install -r requirements.txt</code>, then <code>python app.py</code>. Demo mode needs no API key.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Quality Gate</div>
+                <div class="sidebar-card__val">79 tests</div>
+                <p>Unit tests cover the exact math, the retrieval, the guards, and the DAG logic.</p>
+            </div>
+        </aside>
+    </section>
+
+    <!-- ─── NEXT CASE STUDY ─── -->
+    <div class="case-next container">
+        <div class="case-next__label">Next Project</div>
+        <a href="china-vat.html">
+            <div class="case-next__title">China VAT Recovery &mdash; &#8377;2.63 Cr &rarr;</div>
+        </a>
+    </div>
+
+    <footer class="footer container">
+        <p>&copy; 2026 Prakhar Saxena</p>
+        <a href="index.html">Home</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

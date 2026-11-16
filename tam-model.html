@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSIL Aftermarket AC Components TAM Model — Prakhar Saxena</title>
+    <meta name="description" content="How I sized Maruti Suzuki's aftermarket for AC components at ₹374 Cr (FY26) with a 21-sheet, 8,662-formula model built from VAHAN, SIAM, PPAC and NASA POWER data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="topbar" id="nav">
+        <a href="index.html" class="topbar__name">Prakhar Saxena</a>
+        <div class="topbar__right">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="https://www.linkedin.com/in/prakhar-s-0860ba192/" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="topbar__toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9789;</span> Theme</button>
+            <a href="mailto:prakharsaxena1303@gmail.com">Contact</a>
+        </div>
+        <button class="topbar__mobile" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- ─── CASE HERO ─── -->
+    <header class="case-hero container reveal">
+        <a href="index.html" class="case-hero__back">&larr; All projects</a>
+        <div class="case-hero__tags">
+            <span class="case-hero__tag case-hero__tag--accent">Market Sizing</span>
+            <span class="case-hero__tag case-hero__tag--teal">Public Data Integration</span>
+            <span class="case-hero__tag case-hero__tag--amber">Forecasting</span>
+        </div>
+        <h1 class="case-hero__title">
+            Sizing Maruti Suzuki's Aftermarket for AC Components, From Raw Registration Data
+        </h1>
+        <p class="case-hero__context">
+            Pranav Vikas &middot; Market Intelligence &middot; Aug 2026 &ndash; present
+        </p>
+        <div class="case-metrics">
+            <div class="case-metric">
+                <div class="case-metric__val">&#8377;374 Cr</div>
+                <div class="case-metric__label">FY26 Aftermarket TAM</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">&#8377;490 Cr</div>
+                <div class="case-metric__label">FY29 Forecast</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">21 / 8,662</div>
+                <div class="case-metric__label">Sheets / Formulas</div>
+            </div>
+            <div class="case-metric">
+                <div class="case-metric__val">7</div>
+                <div class="case-metric__label">Datasets Joined</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── CASE BODY ─── -->
+    <section class="case-body container">
+        <main class="case-main">
+
+            <!-- THE SIGNAL -->
+            <div class="case-section reveal">
+                <div class="case-section__label">The Signal</div>
+                <h3>A ₹1,500 Cr question with no defensible answer</h3>
+                <p>
+                    Pranav Vikas makes heat exchangers and AC components for Maruti Suzuki.
+                    The aftermarket &mdash; every compressor, condenser, and evaporator sold outside
+                    the factory-fitted channel &mdash; is where the next decade of growth sits, because
+                    India's vehicle parc keeps aging while first registrations plateau.
+                </p>
+                <p>
+                    The problem: nobody could size that aftermarket defensibly. Catalogs assumed
+                    ideal replacement cycles. Sales data lived in one silo, vehicle registrations
+                    in another, fuel mix in a third. Every number quoted in meetings was somebody's
+                    guess with a straight face. Leadership needed a model they could defend line
+                    by line &mdash; to the CEO, and to Maruti Suzuki.
+                </p>
+            </div>
+
+            <!-- THE INVESTIGATION -->
+            <div class="case-section reveal">
+                <div class="case-section__label">The Investigation</div>
+                <h3>Seven datasets, one survival curve, and a cliff nobody had measured</h3>
+                <p>
+                    I built the model programmatically in Python (pandas + openpyxl) so every
+                    formula is generated, auditable, and reproducible &mdash; not hand-edited into
+                    submission. The spine is a chain of joins across seven datasets:
+                </p>
+                <ul>
+                    <li><strong>VAHAN</strong> &mdash; vehicle registrations by state, month, fuel type, and registration status</li>
+                    <li><strong>SIAM</strong> &mdash; production and sales history by model</li>
+                    <li><strong>PPAC</strong> &mdash; fuel consumption mix for coverage weighting</li>
+                    <li><strong>NASA POWER</strong> &mdash; cooling degree days for 81 cities over 10 years, because AC failure is climate-driven</li>
+                    <li><strong>WHO, MoSPI</strong> &mdash; demographic and economic covariates</li>
+                    <li><strong>SKU sales</strong> &mdash; our actual component sales for calibration (30,807 / 52,222 / 16,330 units)</li>
+                </ul>
+
+                <div class="chart-block reveal">
+                    <div class="chart-block__title">The 15-Year Re-Registration Cliff</div>
+                    <svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" aria-label="Vehicle survival curve showing a cliff at 15 years">
+                        <line x1="50" y1="20" x2="50" y2="130" class="svg-grid"/>
+                        <line x1="50" y1="130" x2="400" y2="130" class="svg-line"/>
+                        <text x="44" y="26" text-anchor="end" class="svg-text" style="font-size:9px">100%</text>
+                        <text x="44" y="80" text-anchor="end" class="svg-text" style="font-size:9px">50%</text>
+                        <text x="44" y="133" text-anchor="end" class="svg-text" style="font-size:9px">0</text>
+                        <!-- survival curve -->
+                        <polyline points="50,28 120,32 190,40 250,52 290,66 305,84 315,112 325,126 340,129 400,130"
+                                  fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+                        <!-- cliff marker -->
+                        <line x1="305" y1="20" x2="305" y2="130" class="svg-grid" style="stroke-dasharray:3 3"/>
+                        <rect x="255" y="30" width="100" height="24" rx="8" style="fill:rgba(45,212,191,0.12);stroke:#2dd4bf;stroke-width:1"/>
+                        <text x="305" y="45" text-anchor="middle" style="fill:#2dd4bf;font-family:var(--font);font-size:10px;font-weight:700">15-yr cliff</text>
+                        <text x="50" y="148" text-anchor="middle" class="svg-text" style="font-size:9px">Year 0</text>
+                        <text x="225" y="148" text-anchor="middle" class="svg-text" style="font-size:9px">Year 10</text>
+                        <text x="365" y="148" text-anchor="middle" class="svg-text" style="font-size:9px">Year 15+</text>
+                        <text x="225" y="164" text-anchor="middle" class="svg-text" style="font-size:8px">Share of registered vehicles still on road (measured from VAHAN registration status)</text>
+                    </svg>
+                    <div class="chart-block__caption">
+                        The measured survival curve drops off a cliff at 15 years &mdash; the re-registration wall.
+                        This cliff, not a catalog assumption, is what drives aftermarket demand in the model.
+                    </div>
+                </div>
+
+                <p>
+                    Failure rates were calibrated against actual SKU sales, not assumed. That
+                    discipline paid for itself immediately: auditing SKU fitment line by line caught
+                    <strong>one shared part that moved the evaporator base by +47%</strong>. Rewiring
+                    160 fuel-mix coverage cells moved the FY29 TAM another <strong>+8.6%</strong>.
+                    Small data errors, large valuation errors &mdash; exactly why the model had to be
+                    auditable.
+                </p>
+            </div>
+
+            <!-- THE MOVE -->
+            <div class="case-section reveal">
+                <div class="case-section__label">The Move</div>
+                <h3>Programmatic build, zero-difference reconciliation</h3>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="process-step__n">01</div>
+                        <div>
+                            <div class="process-step__title">Data sourcing and cleaning</div>
+                            <div class="process-step__desc">
+                                Pulled and joined 7 datasets. Normalized state names, model codes, and
+                                fuel categories across sources that each used different conventions.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">02</div>
+                        <div>
+                            <div class="process-step__title">Survival and failure-rate engine</div>
+                            <div class="process-step__desc">
+                                Measured the vehicle survival curve from registration-status data,
+                                validated the 15-year re-registration cliff, and calibrated component
+                                failure rates against actual SKU sales.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">03</div>
+                        <div>
+                            <div class="process-step__title">21-sheet model, generated in Python</div>
+                            <div class="process-step__desc">
+                                8,662 formulas across 4 zones, 36 states, and 20 registration cohorts.
+                                Stress-tested 6 weighting schemes for zone demand multipliers. Every
+                                sheet reconciles to zero difference &mdash; verified, not claimed.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__n">04</div>
+                        <div>
+                            <div class="process-step__title">From model to decisions</div>
+                            <div class="process-step__desc">
+                                Built a zone/state propensity suite (CDI/BDI) over FY21&ndash;FY26 sales:
+                                36 state-category preference flips and the fleet/taxi shift in the South
+                                (+13.9 pp). Findings went out as a 9-slide executive deck to senior
+                                stakeholders.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHART: propensity -->
+            <div class="chart-block reveal">
+                <div class="chart-block__title">Zone Propensity Signals (CDI/BDI, FY21&ndash;FY26)</div>
+                <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" aria-label="Category preference flips by zone">
+                    <line x1="60" y1="120" x2="400" y2="120" class="svg-line"/>
+                    <line x1="60" y1="20" x2="60" y2="120" class="svg-grid"/>
+                    <text x="44" y="26" text-anchor="end" class="svg-text" style="font-size:9px">+14</text>
+                    <text x="44" y="124" text-anchor="end" class="svg-text" style="font-size:9px">0</text>
+                    <!-- South fleet/taxi -->
+                    <rect x="80" y="46" width="56" height="74" class="svg-bar" rx="3"/>
+                    <text x="108" y="40" text-anchor="middle" class="svg-text--val" style="font-size:10px">+13.9 pp</text>
+                    <text x="108" y="134" text-anchor="middle" class="svg-text" style="font-size:8px">South</text>
+                    <text x="108" y="144" text-anchor="middle" class="svg-text" style="font-size:8px">fleet/taxi shift</text>
+                    <!-- Evaporator base -->
+                    <rect x="180" y="50" width="56" height="70" class="svg-bar--amber" rx="3"/>
+                    <text x="208" y="44" text-anchor="middle" class="svg-text--val" style="font-size:10px">+47%</text>
+                    <text x="208" y="134" text-anchor="middle" class="svg-text" style="font-size:8px">Evaporator</text>
+                    <text x="208" y="144" text-anchor="middle" class="svg-text" style="font-size:8px">base (fitment)</text>
+                    <!-- FY29 TAM -->
+                    <rect x="280" y="86" width="56" height="34" class="svg-bar--teal" rx="3"/>
+                    <text x="308" y="80" text-anchor="middle" class="svg-text--val" style="font-size:10px">+8.6%</text>
+                    <text x="308" y="134" text-anchor="middle" class="svg-text" style="font-size:8px">FY29 TAM</text>
+                    <text x="308" y="144" text-anchor="middle" class="svg-text" style="font-size:8px">(fuel-mix rewire)</text>
+                </svg>
+                <div class="chart-block__caption">
+                    Three findings that changed the numbers: the fleet shift in the South, the shared-part
+                    fitment catch, and the fuel-mix coverage rewire. All three came from the same audit discipline.
+                </div>
+            </div>
+
+            <!-- THE OUTCOME -->
+            <div class="case-section reveal">
+                <div class="case-section__label">The Outcome</div>
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">&#8377;374 Cr</span>
+                        <span class="outcome-card__label">FY26 TAM, defensibly sourced</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">&#8377;490 Cr</span>
+                        <span class="outcome-card__label">FY29 forecast</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">Zero</span>
+                        <span class="outcome-card__label">Reconciliation difference</span>
+                    </div>
+                    <div class="outcome-card">
+                        <span class="outcome-card__val">36</span>
+                        <span class="outcome-card__label">State-category preference flips surfaced</span>
+                    </div>
+                </div>
+                <p style="margin-top:16px">
+                    The model now drives assortment and zone-priority decisions. Because it is
+                    generated by code, the next refresh is a re-run, not a rebuild &mdash; and every
+                    number in it can still be traced back to a source row.
+                </p>
+            </div>
+
+            <!-- THE HONEST TAKE -->
+            <div class="reflection reveal">
+                <div class="reflection__title">The Honest Take</div>
+                <p>
+                    The biggest modeling risk isn't the math &mdash; it's silent data drift: VAHAN
+                    changing a category name, PPAC revising a fuel split, a model code changing
+                    meaning mid-year. The 21-sheet workbook hides that drift beautifully. Building
+                    the joins programmatically was the only way I could sleep: when a source changes,
+                    the reconciliation breaks loudly instead of drifting quietly.
+                </p>
+                <p style="margin-top:10px">
+                    If I extend this next, it's scenario planning: what does the FY29 number look
+                    like if EV penetration accelerates or the scrappage policy tightens? The
+                    registration-cohort structure already supports it &mdash; the scenarios just
+                    haven't been wired into the workbook yet.
+                </p>
+            </div>
+
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="case-sidebar">
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">My Role</div>
+                <p>Sole analyst, end to end: data sourcing, model architecture, Python build, calibration, executive presentation.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Key Decision</div>
+                <div class="sidebar-card__val">Calibrate, don't assume</div>
+                <p>Failure rates calibrated against actual SKU sales instead of catalog replacement cycles. This single decision caught a +47% evaporator base error.</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Tools Used</div>
+                <p>Python (pandas, openpyxl), VAHAN / SIAM / PPAC / NASA POWER data, Excel (21-sheet model), CDI/BDI propensity analysis</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Stakeholders</div>
+                <p>Senior leadership at Pranav Vikas; Maruti Suzuki commercial interface</p>
+            </div>
+            <div class="sidebar-card reveal">
+                <div class="sidebar-card__label">Duration</div>
+                <div class="sidebar-card__val">Ongoing</div>
+                <p>Aug 2026 &ndash; present</p>
+            </div>
+        </aside>
+    </section>
+
+    <!-- ─── NEXT CASE STUDY ─── -->
+    <div class="case-next container">
+        <div class="case-next__label">Next Project</div>
+        <a href="ai-toolkit.html">
+            <div class="case-next__title">Five AI Copilots for Compliance, Credit &amp; Product Teams &rarr;</div>
+        </a>
+    </div>
+
+    <footer class="footer container">
+        <p>&copy; 2026 Prakhar Saxena</p>
+        <a href="index.html">Home</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
